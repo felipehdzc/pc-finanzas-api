@@ -28,3 +28,12 @@ jobs:
         with:
           name: MyStack
           template: lab-network.yaml
+          fail-on-empty-changeset: "false"
+
+      - name: Deploy application to AWS CloudFormation
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: MyApplication
+          template: lab-application.yaml
+          parameter-overrides: "NetworkStackName=MyStack"
+          fail-on-empty-changeset: "false"
