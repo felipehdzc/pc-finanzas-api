@@ -22,3 +22,9 @@ jobs:
 
       - name: Check AWS identity
         run: aws sts get-caller-identity
+        
+      - name: Deploy to AWS CloudFormation
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: MyStack
+          template: lab-network.yaml
